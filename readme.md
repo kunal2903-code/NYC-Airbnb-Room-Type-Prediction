@@ -2,7 +2,7 @@
 
 A machine learning web app that predicts whether a New York City Airbnb listing is an **entire home/apartment**, a **private room** or a **shared room**.
 
-**Live demo:** https://nyc-airbnb-room-type-prediction-1-xf16.onrender.com/
+**Live demo:** [Airbnb Room Type Prediction](https://nyc-airbnb-room-type-prediction-1-xf16.onrender.com/)
 
 > The first prediction can take up to a minute if the server has been idle.
 
@@ -15,12 +15,12 @@ A machine learning web app that predicts whether a New York City Airbnb listing 
 
 ## Tech stack
 
-| Part | Tools |
-|---|---|
-| Model | scikit-learn, pandas, joblib |
-| API | FastAPI, Pydantic, Uvicorn |
-| Frontend | HTML, CSS, JavaScript |
-| Hosting | Render |
+| Part     | Tools                        |
+| -------- | ---------------------------- |
+| Model    | scikit-learn, pandas, joblib |
+| API      | FastAPI, Pydantic, Uvicorn   |
+| Frontend | HTML, CSS, JavaScript        |
+| Hosting  | Render                       |
 
 ## Model
 
@@ -38,10 +38,10 @@ The deployed model uses 50 of the original 200 trees so that it fits within 512 
 
 ## API
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Welcome message |
-| POST | `/predict` | Predicted room type and probabilities |
+| Method | Endpoint   | Description                           |
+| ------ | ---------- | ------------------------------------- |
+| GET    | `/`        | Welcome message                       |
+| POST   | `/predict` | Predicted room type and probabilities |
 
 Example request body:
 
