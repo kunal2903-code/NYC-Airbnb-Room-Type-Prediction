@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC Airbnb Room-Type Predictor</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="bar"><span>New York City Airbnb</span><span id="status" class="status">Checking server…</span></div>
+  <h1>What kind of room is this listing?</h1>
+  <p>Describe a listing and the model estimates whether it is an entire home, a private room or a shared room.</p>
+  <div id="skyline" aria-hidden="true"></div>
+</header>
+
+<main>
+  <form id="form">
+    <fieldset>
+      <legend>Location</legend>
+      <div id="boroughs" class="boroughs" role="radiogroup" aria-label="Borough"></div>
+      <label class="wide">Neighbourhood<select id="neighbourhood" name="neighbourhood" required></select></label>
+      <label>Latitude<input name="latitude" type="number" step="any" min="-90" max="90" required></label>
+      <label>Longitude<input name="longitude" type="number" step="any" min="-180" max="180" required></label>
+      <small class="wide">Coordinates start at the borough centre. Enter the exact ones for a better estimate.</small>
+    </fieldset>
+    <fieldset>
+      <legend>Price and stay</legend>
+      <label>Price per night ($)<input name="price" type="number" min="0" step="any" value="120" required></label>
+      <label>Minimum nights<input name="minimum_nights" type="number" min="1" max="365" value="2" required></label>
+      <label class="wide">Days available per year: <output id="days">180</output>
+        <input name="availability_365" type="range" min="0" max="365" value="180"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Reviews and host</legend>
+      <label>Total reviews<input name="number_of_reviews" type="number" min="0" value="20" required></label>
+      <label>Reviews per month<input name="reviews_per_month" type="number" min="0" step="any" value="1" required></label>
+      <label class="wide">Listings owned by this host<input name="calculated_host_listings_count" type="number" min="0" value="1" required></label>
+    </fieldset>
+    <button id="submit">Predict room type</button>
+  </form>
+
+  <aside id="result" aria-live="polite">
+    <div class="door"><div class="leaf"></div><span id="icon">?</span></div>
+    <h2 id="verdict">Waiting for a listing</h2>
+    <p id="message">Fill in the details and select “Predict room type”.</p>
+    <ul id="bars"></ul>
+  </aside>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
